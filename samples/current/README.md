@@ -2640,6 +2640,60 @@ World {
 ```
 
 result: `Err(FailedLogic(Unauthorized { policy: Allow(0), checks: [Block(FailedBlockCheck { block_id: 0, check_id: 0, rule: "reject if test($test), $test" })] }))`
+### validation for "rejection with or"
+
+authorizer code:
+```
+test(false);
+
+reject if true or false;
+
+allow if true;
+```
+
+revocation ids:
+- `8d175329f7cf161f3cb5badc52f0e22e520956cdb565edbed963e9b047b20a314a7de1c9eba6b7bbf622636516ab3cc7f91572ae9461d3152825e0ece5127a0a`
+
+authorizer world:
+```
+World {
+  facts: [
+    Facts {
+        origin: {
+            None,
+        },
+        facts: [
+            "test(false)",
+        ],
+    },
+]
+  rules: []
+  checks: [
+    Checks {
+        origin: Some(
+            0,
+        ),
+        checks: [
+            "reject if test($test), $test",
+        ],
+    },
+    Checks {
+        origin: Some(
+            18446744073709551615,
+        ),
+        checks: [
+            "reject if true or false",
+        ],
+    },
+]
+  policies: [
+    "allow if true",
+]
+  elapsed steps: 1
+}
+```
+
+result: `Err(FailedLogic(Unauthorized { policy: Allow(0), checks: [Authorizer(FailedAuthorizerCheck { check_id: 0, rule: "reject if true or false" })] }))`
 
 
 ------------------------------
@@ -3439,6 +3493,7 @@ allow if true;
 revocation ids:
 - `628b9a6d74cc80b3ece50befd1f5f0f025c0a35d51708b2e77c11aed5f968b93b4096c87ed8169605716de934e155443f140334d71708fcc4247e5a0a518b30d`
 - `3046022100b60674854a12814cc36c8aab9600c1d9f9d3160e2334b72c0feede5a56213ea5022100a4f4bbf2dc33b309267af39fce76612017ddb6171e9cd2a3aa8a853f45f1675f`
+- `3045022100b60674854a12814cc36c8aab9600c1d9f9d3160e2334b72c0feede5a56213ea502205b0b440c23cc4cf7d9850c6031899edfa5094496887acbe1492f4583b671bdf2`
 
 authorizer world:
 ```
@@ -3533,6 +3588,7 @@ allow if true;
 revocation ids:
 - `70f5402208516fd44cfc9df3dfcfc0a327ee9004f1801ed0a7abdcbbae923d566ddcd2d4a14f4622b35732c4e538af04075cc67ab0888fa2d8923cc668187f0f`
 - `30450220793f95665d9af646339503a073670ea2c352459d2a2c2e14c57565f6c7eaf6bc022100cccadfc37e46755f52bb054ed206d7335067885df599a69431db40e33f33d4cf`
+- `30440220793f95665d9af646339503a073670ea2c352459d2a2c2e14c57565f6c7eaf6bc02203335203b81b98aa1ad44fab12df928cc6c7f724fb17df7f0c1de89dfbd2f5082`
 
 authorizer world:
 ```
