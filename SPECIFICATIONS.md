@@ -676,10 +676,23 @@ ambient data from the request, lists of users and roles, etc.
 
 ##### Revocation identifiers
 
-The authorizer will generate a list of facts indicating revocation identifiers for
-the token. The revocation identifier for a block is its signature (as it uniquely
-identifies the block) serialized to a byte array (as in the Protobuf schema).
-For each of these if, a fact `revocation_id(<index of the block>, <byte array>)` will be generated.
+The revocation identifier for a block is its signature serialized to a byte array
+(as in the Protobuf schema).
+
+ECDSA signatures are malleable: from a valid signature `(r, s)`, anyone can compute
+`(r, n - s)` (where `n` is the order of the curve), which is also a valid signature
+for the same payload and public key (see [ECDSA](#ecdsa)). A block signed with ECDSA
+can thus be presented with two different signatures, and so two different revocation
+identifiers. A revocation check that only looks at the signature present in the token
+can be bypassed by replacing it with its other form.
+
+To prevent this, the list of revocation identifiers for a token contains, after the
+identifiers for each block (in block order), the other form of each ECDSA block
+signature (in block order). Ed25519 signatures do not have another form, so they
+do not add identifiers. Revocation checks must test the whole list against the
+revoked identifiers. When storing the revocation identifiers of a token of `n`
+blocks (to be able to revoke it later), keeping the first `n` identifiers is
+enough, as long as revocation checks use the whole list.
 
 ##### Authorizing
 
@@ -984,6 +997,13 @@ ECDSA-Sig-Value ::= SEQUENCE {
   s  INTEGER
 }
 ```
+
+ECDSA signatures are malleable: if `(r, s)` is a valid signature, `(r, n - s)`
+(where `n` is the order of the curve) is also a valid signature for the same
+payload and public key. Exactly one of `s` and `n - s` is lower than or equal to
+`n / 2` (_low-s_ form), the other one is greater than `n / 2` (_high-s_ form).
+Verification must accept both forms, so a signature cannot be assumed to uniquely
+identify a block. This affects [revocation identifiers](#revocation-identifiers).
 
 #### Signed payload generation
 
