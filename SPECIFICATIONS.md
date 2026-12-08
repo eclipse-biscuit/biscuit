@@ -982,7 +982,7 @@ The protobuf encoding is defined as follows:
 ##### ECDSA
 
 Biscuit supports the ECDSA algorithm over the following curves, as defined in
-[SEC2v1](https://www.secg.org/sec1-v2.pdf):
+[SEC2v2](https://www.secg.org/sec2-v2.pdf):
 - secp256r1, using the SHA-256 hashing algorithm
 - secp384r1, using the SHA-384 hashing algorithm
 
