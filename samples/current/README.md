@@ -3797,3 +3797,207 @@ check if resource("file2");
 
 result: `Err(Format(UnknownSymbol(1025)))`
 
+
+------------------------------
+
+## ECDSA secp384r1 signatures: test040_secp384r1.bc
+### token
+
+authority:
+symbols: ["file1", "file2"]
+
+public keys: []
+
+block version: 3
+
+```
+right("file1", "read");
+right("file2", "read");
+right("file1", "write");
+```
+
+1:
+symbols: ["0"]
+
+public keys: []
+
+block version: 3
+
+```
+check if resource($0), operation("read"), right($0, "read");
+```
+
+### validation
+
+authorizer code:
+```
+resource("file1");
+operation("read");
+
+allow if true;
+```
+
+revocation ids:
+- `298836dffdf320b3f8cd65370adffa511af82f8f16e4c1af8d7f9875b7de79f8f4988296705f90e609114775318adb0e37ddafc47597006219fe91a488364a08`
+- `3066023100ef54ddecfc8a5a8f3962e98a5ac27faf86ab21a789379031b2d689d5fbe0bc68142a4655c55809647ffa580d6b2ff72d023100c95d756a264f32e5ecd5fb2b4c82bbe9411e0b72e1f5ffdc9782ff69fab46627c89a1a8d213a730d3ec3b8ac244461cc`
+- `3065023100ef54ddecfc8a5a8f3962e98a5ac27faf86ab21a789379031b2d689d5fbe0bc68142a4655c55809647ffa580d6b2ff72d023036a28a95d9b0cd1a132a04d4b37d4416bee1f48d1e0a00232fe04e17f982c7b78f7ff3252776346dae2860bea880c7a7`
+
+authorizer world:
+```
+World {
+  facts: [
+    Facts {
+        origin: {
+            None,
+        },
+        facts: [
+            "operation(\"read\")",
+            "resource(\"file1\")",
+        ],
+    },
+    Facts {
+        origin: {
+            Some(
+                0,
+            ),
+        },
+        facts: [
+            "right(\"file1\", \"read\")",
+            "right(\"file1\", \"write\")",
+            "right(\"file2\", \"read\")",
+        ],
+    },
+]
+  rules: []
+  checks: [
+    Checks {
+        origin: Some(
+            1,
+        ),
+        checks: [
+            "check if resource($0), operation(\"read\"), right($0, \"read\")",
+        ],
+    },
+]
+  policies: [
+    "allow if true",
+]
+  elapsed steps: 3
+}
+```
+
+result: `Ok(0)`
+
+
+------------------------------
+
+## ECDSA secp384r1 signature on third-party block: test041_secp384r1_third_party.bc
+### token
+
+authority:
+symbols: ["file1", "file2", "from_third"]
+
+public keys: ["secp384r1/03e7b0eed61a44c7ae5f0172bbac42ba93b65a010d42afde537f91874e1c5f2f0292265a65c663ad27ea1463004aeafb16"]
+
+block version: 4
+
+```
+right("file1", "read");
+right("file2", "read");
+right("file1", "write");
+check if from_third(true) trusting secp384r1/03e7b0eed61a44c7ae5f0172bbac42ba93b65a010d42afde537f91874e1c5f2f0292265a65c663ad27ea1463004aeafb16;
+```
+
+1:
+symbols: ["from_third", "0"]
+
+public keys: []
+
+external signature by: "secp384r1/03e7b0eed61a44c7ae5f0172bbac42ba93b65a010d42afde537f91874e1c5f2f0292265a65c663ad27ea1463004aeafb16"
+
+block version: 5
+
+```
+from_third(true);
+check if resource($0), operation("read"), right($0, "read");
+```
+
+### validation
+
+authorizer code:
+```
+resource("file1");
+operation("read");
+
+allow if true;
+```
+
+revocation ids:
+- `5adfab70a1c84a8c43e39a2b883e73a0253eda3d1b586edc7bfd557ef4ee211b7be0710ebe3aebc6e647b794aa86e0108a4e75a4f4f77bc5bab66b4caf4cae03`
+- `306502305d995a0cfdd1df9354e6e4551e132192e10dd84176cfbce9cdc298665aaab22d2fa3d89a2ba61a24f59ef557a628b2e5023100d3a1f783669c69896445826b681bfe600106c8559d2d3417b2abfde4213475df0e6d5f706ac93ec284a69e03bb756d53`
+- `306402305d995a0cfdd1df9354e6e4551e132192e10dd84176cfbce9cdc298665aaab22d2fa3d89a2ba61a24f59ef557a628b2e502302c5e087c996396769bba7d9497e4019ffef937aa62d2cbe814b74f9dd302b80049acae41dde768b868457b67114fbc20`
+
+authorizer world:
+```
+World {
+  facts: [
+    Facts {
+        origin: {
+            None,
+        },
+        facts: [
+            "operation(\"read\")",
+            "resource(\"file1\")",
+        ],
+    },
+    Facts {
+        origin: {
+            Some(
+                0,
+            ),
+        },
+        facts: [
+            "right(\"file1\", \"read\")",
+            "right(\"file1\", \"write\")",
+            "right(\"file2\", \"read\")",
+        ],
+    },
+    Facts {
+        origin: {
+            Some(
+                1,
+            ),
+        },
+        facts: [
+            "from_third(true)",
+        ],
+    },
+]
+  rules: []
+  checks: [
+    Checks {
+        origin: Some(
+            0,
+        ),
+        checks: [
+            "check if from_third(true) trusting secp384r1/03e7b0eed61a44c7ae5f0172bbac42ba93b65a010d42afde537f91874e1c5f2f0292265a65c663ad27ea1463004aeafb16",
+        ],
+    },
+    Checks {
+        origin: Some(
+            1,
+        ),
+        checks: [
+            "check if resource($0), operation(\"read\"), right($0, \"read\")",
+        ],
+    },
+]
+  policies: [
+    "allow if true",
+]
+  elapsed steps: 4
+}
+```
+
+result: `Ok(0)`
+
