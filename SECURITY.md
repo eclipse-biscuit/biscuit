@@ -16,7 +16,7 @@ provided by blocks other than the authority block could be used to generate
 facts with the `#authority` or `#ambient` tags.
 This can result in elevation of privilege.
 
-#### Recommandations
+#### Recommendations
 
 Upgrade immediately to non affected versions
 
@@ -36,7 +36,7 @@ Affected versions:
 Rules of the format `operation($unbound, #read) <- operation($any1, $any2)` could generate invalid facts containing variables, that would then confuse matching of other checks and make them succeed.
 This can result in elevation of privilege.
 
-#### Recommandations
+#### Recommendations
 
 Upgrade immediately to non affected versions
 

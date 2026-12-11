@@ -27,7 +27,7 @@ HTTP cookies.
 - Authorized Biscuit: a completely parsed biscuit, whose signatures and final proof
   have been successfully verified and that was authorized in a given context, by running
   checks and policies.  
-  An authorized biscuit may carry informations about the successful authorization such as
+  An authorized biscuit may carry information about the successful authorization such as
   the allow query that matched and the facts generated in the process
 - Authorizer: the context in which a biscuit is evaluated. An authorizer may carry facts,
   rules, checks and policies.
@@ -152,7 +152,7 @@ rules application does not generate any new facts, we can stop.
 
 An _integer_ is a signed 64 bits integer. It supports the following operations:
 lower than, greater than, lower than or equal, greater than or equal, strict equal,
-strict not equal, set inclusion, addition, subtraction, mutiplication, division,
+strict not equal, set inclusion, addition, subtraction, multiplication, division,
 bitwise and, bitwise or, bitwise xor, lenient equal, lenient not equal, typeof.
 
 A _string_ is a suite of UTF-8 characters. It supports the following
@@ -283,7 +283,7 @@ The authorizer's check will fail because when it is evaluated, it only sees
 #### Scope annotations
 
 Rules (and blocks) can specify _trusted origins_ through a special `trusting` annotation. By default,
-only the current block, the authority block and the authorizer are trusted. This default can be overriden:
+only the current block, the authority block and the authorizer are trusted. This default can be overridden:
 
  - at the block level
  - at the rule level (which takes precedence over block-level annotations)
@@ -1390,7 +1390,7 @@ An implementation must be able to:
 - generate a `ThirdPartyBlockRequest` from a token (by extracting its last ephemeral public key)
 - apply a `ThirdPartyBlockContents` on a token by appending the serialized block like a regular block
 
-Same as biscuit tokens, the `ThirdPartyBlockRequest` and `ThirdPartyBlockContents` values can be transfered in text format
+Same as biscuit tokens, the `ThirdPartyBlockRequest` and `ThirdPartyBlockContents` values can be transferred in text format
 by encoding them with base64url.
 
 ### Third-party block datalog version

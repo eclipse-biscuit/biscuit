@@ -16,7 +16,7 @@ set of microservices.
 
 However, in microservice architectures, a single request coming from a user
 agent could result in hundreds of internal requests between microservices, each
-requiring a verification of authorization, making it inpractical to delegate
+requiring a verification of authorization, making it impractical to delegate
 it to a centralized server.
 
 ### Inspiration
@@ -28,7 +28,7 @@ and in part to provide a stateless authentication token.
 While it has been shown that state management cannot be avoided (it is
 the only way to have correct revocation), distributed authorization
 has proven useful. JSON Web Tokens are JSON objects that carry
-data about their principal, expiration dates and a serie of claims,
+data about their principal, expiration dates and a series of claims,
 all signed by the authorization server's public key. Any service that
 knows and trusts that public key will be able to validate the token.
 JWTs are also quite large and often cannot fit in a cookie, so they are
