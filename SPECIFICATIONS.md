@@ -186,7 +186,7 @@ The logic language is described by the following EBNF grammar:
 ```
 <origin_clause> ::= <sp>? "trusting " <origin_element> <sp>? ("," <sp>? <origin_element> <sp>?)*
 <origin_element> ::= "authority" | "previous" | <signature_alg>  "/" <bytes>
-<signature_alg> ::= "ed25519" | "secp256r1"
+<signature_alg> ::= "ed25519" | "secp256r1" | "secp384r1"
 
 <block> ::= (<origin_clause> ";" <sp>?)? (<block_element> | <comment> )*
 <block_element> ::= <sp>? ( <check> | <fact> | <rule> ) <sp>? ";" <sp>?
@@ -872,6 +872,7 @@ message PublicKey {
   enum Algorithm {
     Ed25519 = 0;
     SECP256R1 = 1;
+    SECP384R1 = 2;
   }
 
   required bytes key = 2;
@@ -980,9 +981,12 @@ The protobuf encoding is defined as follows:
 
 ##### ECDSA
 
-Biscuit supports the ECDSA algorithm over the secp256r1 curve as defined in
-[SEC2v1](https://www.secg.org/sec1-v2.pdf), using the SHA-256 hashing
-algorithm. It is recommended to use a deterministic signature algorithm
+Biscuit supports the ECDSA algorithm over the following curves, as defined in
+[SEC2v2](https://www.secg.org/sec2-v2.pdf):
+- secp256r1, using the SHA-256 hashing algorithm
+- secp384r1, using the SHA-384 hashing algorithm
+
+It is recommended to use a deterministic signature algorithm
 version like the one defined in [RFC 6979](https://datatracker.ietf.org/doc/html/rfc6979).
 
 
