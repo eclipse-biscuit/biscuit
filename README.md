@@ -30,8 +30,8 @@ Current status:
   - [Web Assembly](https://github.com/eclipse-biscuit/biscuit-wasm) (based on the Rust version)
   - [Python](https://github.com/eclipse-biscuit/biscuit-python) (based on the Rust version)
   - [Haskell](https://github.com/eclipse-biscuit/biscuit-haskell)
+  - [Java](https://github.com/eclipse-biscuit/biscuit-java)
 - we have implementations for biscuits v1 in
-  - [Java](https://github.com/eclipse-biscuit/biscuit-java) (implementation of v3.3 is in progress)
   - [Go](https://github.com/eclipse-biscuit/biscuit-go)
   - [.Net](https://github.com/dmunch/biscuit-net)
 - a website with documentation and an interactive playground is live at <https://biscuitsec.org>
@@ -53,10 +53,10 @@ The different implementations are following the specification closely, but parts
 | scopes             |  ✅  |    ✅   |  ✅  | ❌ |   ✅   | ✅ |
 | check all          |  ✅  |    ✅   |  ✅  | ❌ |   ✅   | ✅ |
 | bitwise operations |  ✅  |    ✅   |  ✅  | ❌ |   ✅   | ✅ |
-| snapshots          |  ✅  |    ❌   |  🚧  | ❌ |   ✅   | ❌ |
-|**v3.2**            |  ✅  |    ✅   |  🚧  | ❌ |   ✅   | ✅ |
-| third party blocks |  ✅  |    ✅   |  🚧  | ❌ |   🚧   | ✅ |
-|**v3.3**            |  ✅  |    ✅   |  🚧  | ❌ |   ✅   | ✅ |
+| snapshots          |  ✅  |    ❌   |  ❌  | ❌ |   ✅   | ❌ |
+|**v3.2**            |  ✅  |    ✅   |  ✅  | ❌ |   ✅   | ✅ |
+| third party blocks |  ✅  |    ✅   |  ✅  | ❌ |   🚧   | ✅ |
+|**v3.3**            |  ✅  |    ✅   |  ✅  | ❌ |   ✅   | ✅ |
 
 
 ## How to help us?
